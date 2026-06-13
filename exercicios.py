@@ -10,34 +10,49 @@ def calcular_media(valores: List[float]) -> float:
 # Exercício 2: Filtrar Dados Acima de um Limite
 # A função recebe uma lista e um limite, e retorna apenas os valores maiores que o limite.
 def filtrar_acima_de(valores: List[float], limite: float) -> List[float]:
-    pass
+    lista_acima_de = []
+    for valor in valores:
+        if valor > limite:
+            lista_acima_de.append(valor)
+    return lista_acima_de
 
 
 # Exercício 3: Contar Valores Únicos em uma Lista
 # A função recebe uma lista de inteiros e retorna quantos valores distintos ela contém.
 def contar_valores_unicos(lista: List[int]) -> int:
-    pass
+    lista_unica = []
+    for valor in lista:
+        if valor not in lista_unica:
+            lista_unica.append(valor)
+    return len(lista_unica)
 
 
 # Exercício 4: Converter Celsius para Fahrenheit
 # A função recebe uma lista de temperaturas em Celsius e retorna uma nova lista em Fahrenheit.
 # Fórmula: F = (9/5) * C + 32
 def celsius_para_fahrenheit(temperaturas_celsius: List[float]) -> List[float]:
-    pass
+    lista_Fahrenheit = [(9/5) * valor + 32 for valor in temperaturas_celsius]
+    return lista_Fahrenheit
 
 
 # Exercício 5: Calcular Desvio Padrão de uma Lista
 # A função recebe uma lista de números e retorna o desvio padrão.
 # Fórmula: raiz_quadrada( soma( (x - media)^2 ) / n )
 def calcular_desvio_padrao(valores: List[float]) -> float:
-    pass
-
+    from math import sqrt
+    media = calcular_media(valores)
+    quantidade_valores = len(valores)
+    base_calculo = [((valor - media)**2)/quantidade_valores for valor in valores]
+    desvio_padrao = sqrt(sum(base_calculo))
+    return desvio_padrao
 
 # Exercício 6: Encontrar Valores Ausentes em uma Sequência
 # A função recebe uma lista de inteiros (com lacunas) e retorna os valores que estão faltando
 # entre o mínimo e o máximo da sequência.
 def encontrar_valores_ausentes(sequencia: List[int]) -> List[int]:
-    pass
+    lista_completa = [valor for valor in range(min(sequencia) , max(sequencia)+1)]
+    lista_numeros_faltantes = [valor for valor in lista_completa if valor not in sequencia]
+    return lista_numeros_faltantes
 
 
 # --- Testes manuais (rode este arquivo para verificar suas respostas) ---
