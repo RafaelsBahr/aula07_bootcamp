@@ -11,27 +11,29 @@ from typing import List, Dict
 
 
 def ler_csv(nome_arquivo: str) -> List[Dict[str, str]]:
-    """Lê o arquivo CSV e retorna uma lista de dicionários com os dados."""
-    pass
-
+    with open(nome_arquivo, "r", encoding="utf-8") as arquivo:
+        leitor = csv.DictReader(arquivo)
+        return list(leitor)
 
 def processar_dados(dados: List[Dict[str, str]]) -> Dict[str, List[Dict[str, str]]]:
-    """
-    Recebe a lista de dicionários do CSV e retorna um dicionário onde:
-      - chave: nome da categoria (str)
-      - valor: lista de dicionários com os produtos daquela categoria
-    """
-    pass
+    categorias = {}
+    for item in dados:
+        categoria = item['Categoria']
+        if categoria not in categorias:
+            categorias[categoria] = []
+        categorias[categoria].append(item)
+    return categorias
 
 
 def calcular_vendas_categoria(dados: Dict[str, List[Dict[str, str]]]) -> Dict[str, int]:
-    """
-    Recebe o dicionário processado e retorna um dicionário onde:
-      - chave: nome da categoria (str)
-      - valor: total de vendas da categoria (Quantidade * Venda somados)
-    """
-    pass
-
+    vendas_categoria = {}
+    for categoria, itens in dados.items():
+        if categoria not in vendas_categoria:
+            vendas_categoria[categoria] = 0
+        for item in itens:
+            total_venda = int(item['Quantidade']) * int(item['Venda'])
+            vendas_categoria[categoria] += total_venda
+    return vendas_categoria
 
 def main():
     nome_arquivo = "vendas.csv"
